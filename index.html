@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b070c"><title>Language of Love · Bloom</title>
+<style>
+:root{color-scheme:dark;--fg:#fff0f5;--muted:#b899a9;--rose:#f5abc5;--line:#462937;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:#090609;color:var(--fg);font:14px system-ui,sans-serif}main{width:min(1160px,100%);margin:auto;padding:24px clamp(14px,3vw,36px)}header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 3px 13px;color:var(--muted);font:10px var(--mono);letter-spacing:.22em}.dot{width:7px;height:7px;background:#ef91b3;display:inline-block;border-radius:50%;box-shadow:0 0 14px #fa78ac;margin-right:8px}.stage{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:radial-gradient(ellipse at 50% 64%,#2c101d,#130910 48%,#0b080c 74%);min-height:510px;height:min(73svh,780px)}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}canvas.drag{cursor:grabbing;touch-action:none}.intro{position:absolute;top:22px;left:24px;pointer-events:none}.eyebrow{color:#eab0c6;font:10px var(--mono);letter-spacing:.25em;text-transform:uppercase}h1{font:normal clamp(35px,6vw,76px)/.92 Georgia,serif;letter-spacing:-.065em;margin:12px 0 8px}.sub{color:var(--muted);font-size:13px;margin:0}.stats{position:absolute;right:23px;top:24px;text-align:right;pointer-events:none}.stat{display:block;color:#db9bb4;font:9px var(--mono);letter-spacing:.13em}.stats strong{display:block;font:23px var(--mono);margin:3px 0 12px}.caption{position:absolute;bottom:18px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:end;gap:10px;pointer-events:none}.phrase{font:italic 29px Georgia,serif}.lang,.hint{font:10px var(--mono);color:var(--muted);letter-spacing:.11em;text-transform:uppercase}.lang{margin-top:4px}.controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 0}button,select{border:1px solid var(--line);border-radius:999px;color:var(--fg);padding:0 14px;min-height:44px;background:#1c111a;font:12px var(--mono)}button{cursor:pointer}button:hover,button:focus-visible,select:focus-visible{border-color:#e993b8;outline:none}button.primary{background:#f7b0c9;color:#231019;border-color:transparent}.controls .grow{margin-left:auto}.footer{font:10px var(--mono);color:var(--muted);border-top:1px solid #291820;padding-top:11px;letter-spacing:.09em}.footer a{color:inherit}@media(max-width:560px){main{padding-top:17px}.stage{height:65svh;min-height:430px}.intro{left:14px;top:19px}.stats{right:13px;top:20px}.stats strong{font-size:17px}.stat{font-size:8px}.sub{font-size:11px;max-width:175px}.caption{left:14px;right:14px}.phrase{font-size:23px}.hint{display:none}.controls .grow{margin-left:0}button,select{padding:0 11px}}
+</style></head><body><main><header><span><i class="dot"></i>TYPOGRAPHIC GARDEN</span><span>BOTANICAL STUDY / 01</span></header><section class="stage" aria-label="Interactive three-dimensional flower"><canvas id="flower" tabindex="0" aria-label="Rotating flower formed from love notes. Use arrow keys to turn."></canvas><div class="intro"><div class="eyebrow">One feeling · many languages</div><h1>Language<br>of Love</h1><p class="sub">A flower made of words.</p></div><div class="stats"><span class="stat">LOVE NOTES</span><strong id="count">0</strong><span class="stat">LANGUAGES</span><strong id="total">0</strong></div><div class="caption"><div><span class="phrase" id="phrase" dir="auto">I love you</span><div class="lang" id="lang">English</div></div><span class="hint">Drag to turn · scroll to zoom</span></div></section><div class="controls"><button class="primary" id="bloom">Replay bloom</button><button id="pause" aria-pressed="false">Pause rotation</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="zoomIn" aria-label="Zoom in">+</button><select id="language" class="grow" aria-label="Explore a language"><option value="">Explore a language</option></select></div><div class="footer">22,000 love notes · <a href="https://www.instagram.com/reel/Dg7dPisRc1I/" target="_blank" rel="noopener">Inspired by @arpita_techai</a></div></main>
+<script>
+const words=[
+['English','I love you'],['Arabic','أحبك'],['Palestinian Arabic','بحبك'],['French','Je t’aime'],['Spanish','Te amo'],['Italian','Ti amo'],['Portuguese','Eu te amo'],['German','Ich liebe dich'],['Greek','Σ’ αγαπώ'],['Turkish','Seni seviyorum'],['Persian','دوستت دارم'],['Hebrew','אני אוהב אותך'],['Hindi','मैं तुमसे प्यार करता हूँ'],['Urdu','میں تم سے پیار کرتا ہوں'],['Bengali','আমি তোমাকে ভালোবাসি'],['Punjabi','ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ'],['Gujarati','હું તને પ્રેમ કરું છું'],['Marathi','मी तुझ्यावर प्रेम करतो'],['Nepali','म तिमीलाई माया गर्छु'],['Sinhala','මම ඔයාට ආදරෙයි'],['Tamil','நான் உன்னை காதலிக்கிறேன்'],['Telugu','నేను నిన్ను ప్రేమిస్తున్నాను'],['Malayalam','ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു'],['Kannada','ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ'],['Mandarin','我爱你'],['Cantonese','我愛你'],['Japanese','愛してる'],['Korean','사랑해'],['Vietnamese','Anh yêu em'],['Thai','ฉันรักคุณ'],['Indonesian','Aku cinta kamu'],['Malay','Saya sayang awak'],['Filipino','Mahal kita'],['Burmese','ချစ်တယ်'],['Khmer','ខ្ញុំស្រឡាញ់អ្នក'],['Lao','ຂ້ອຍຮັກເຈົ້າ'],['Russian','Я тебя люблю'],['Ukrainian','Я тебе кохаю'],['Polish','Kocham cię'],['Czech','Miluji tě'],['Slovak','Ľúbim ťa'],['Romanian','Te iubesc'],['Hungarian','Szeretlek'],['Bulgarian','Обичам те'],['Serbian','Волим те'],['Croatian','Volim te'],['Slovenian','Ljubim te'],['Albanian','Të dua'],['Armenian','Ես քեզ սիրում եմ'],['Georgian','მიყვარხარ'],['Azerbaijani','Səni sevirəm'],['Kazakh','Мен сені сүйемін'],['Uzbek','Men seni sevaman'],['Mongolian','Би чамд хайртай'],['Dutch','Ik hou van jou'],['Afrikaans','Ek is lief vir jou'],['Swedish','Jag älskar dig'],['Norwegian','Jeg elsker deg'],['Danish','Jeg elsker dig'],['Finnish','Rakastan sinua'],['Icelandic','Ég elska þig'],['Estonian','Ma armastan sind'],['Latvian','Es tevi mīlu'],['Lithuanian','Aš tave myliu'],['Irish','Tá grá agam duit'],['Welsh','Rwy’n dy garu di'],['Scottish Gaelic','Tha gaol agam ort'],['Basque','Maite zaitut'],['Catalan','T’estimo'],['Galician','Quérote'],['Maltese','Inħobbok'],['Luxembourgish','Ech hunn dech gär'],['Swahili','Nakupenda'],['Zulu','Ngiyakuthanda'],['Xhosa','Ndiyakuthanda'],['Yoruba','Mo nífẹ̀ẹ́ rẹ'],['Igbo','A hụrụ m gị n’anya'],['Hausa','Ina son ka'],['Somali','Waan ku jeclahay'],['Amharic','እወድሃለሁ'],['Haitian Creole','Mwen renmen ou'],['Māori','Aroha ana ahau ki a koe'],['Hawaiian','Aloha au iā ʻoe'],['Samoan','Ou te alofa ia te oe'],['Esperanto','Mi amas vin'],['Latin','Te amo']];
+const el=id=>document.getElementById(id), canvas=el('flower'), ctx=canvas.getContext('2d'), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const n=22000, tau=Math.PI*2;let seed=1723;const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223|0)>>>0)/4294967296;
+const tones=['#6c2948','#9b3f63','#ce658a','#f596b5','#ffc0d2','#ffe0e8','#608a74'];
+let points=[], atlas=[], W=1,H=1,dpr=1,yaw=.4,tilt=.56,zoom=1,playing=!reduced,start=performance.now(),dirty=true,drag=null,selection=-1,auto=-1,frame=0,last=0;
+for(let i=0;i<words.length;i++){let o=document.createElement('option');o.value=i;o.textContent=words[i][0];el('language').append(o)}
+for(const [,phrase] of words)atlas.push(tones.map(color=>{const s=document.createElement('canvas'), c=s.getContext('2d');c.font='14px Georgia, serif';s.width=Math.ceil(c.measureText(phrase).width)+5;s.height=24;c.font='14px Georgia, serif';c.fillStyle=color;c.textBaseline='middle';c.fillText(phrase,2,12);return s}));
+for(let i=0;i<n;i++){
+ const ring=i%4, petals=[10,8,7,5][ring], segment=Math.floor(rnd()*petals), t=Math.sqrt(rnd()), u=rnd()*2-1, angle=segment*tau/petals+ring*.74+u*(.08+.27*Math.sin(Math.PI*t*.82))+t*.36,
+ radius=[1,.84,.69,.51][ring], wave=.019*Math.cos(u*26+segment)*Math.pow(t,3), r=.035+t*radius*(1-.09*u*u)+wave,
+ z=-.31+t*t*[.31,.48,.63,.82][ring]-.094*u*u+.046*Math.sin(u*4+t*10)*t*t+(rnd()-.5)*.035,
+ leaf=i<360, c=leaf?6:Math.min(5,Math.floor(rnd()*4+1.9*t));
+ points.push({x:leaf?(rnd()-.5)*.13:r*Math.cos(angle),y:leaf?(rnd()-.5)*.13:r*Math.sin(angle),z:leaf?-.28+rnd()*.14:z,c,l:i%words.length,b:rnd()});
+}
+let stars=Array.from({length:95},()=>[rnd(),rnd(),rnd()]);
+function resize(){const b=canvas.getBoundingClientRect(); W=b.width;H=b.height;dpr=Math.min(2,devicePixelRatio||1);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);dirty=true}
+new ResizeObserver(resize).observe(canvas);resize();
+function setPhrase(i){let [l,p]=words[i];el('phrase').textContent=p;el('lang').textContent=l}
+function draw(time,p){
+ctx.clearRect(0,0,W,H);for(const [x,y,b] of stars){ctx.fillStyle='rgba(255,195,218,'+(.065+b*.24)+')';ctx.fillRect(x*W,y*H,b*1.6+.2,b*1.6+.2)}
+const ca=Math.cos(yaw),sa=Math.sin(yaw),ct=Math.cos(tilt),st=Math.sin(tilt),scale=Math.min(W*.45,H*.49)*zoom, cx=W*.51,cy=H*(W<560?.59:.60), view=[], take=Math.max(0,Math.floor(p*n)), motion=!!drag||playing||p<1;
+const stride=motion&&W<650?2:1;
+for(let i=0;i<take;i+=stride){
+ const q=points[i];if(selection>=0&&q.l!==selection&&i%7===0)continue;
+ const x=q.x*ca-q.y*sa,y=q.x*sa+q.y*ca, h=y*st+q.z*ct, d=y*ct-q.z*st, perspective=1/(1+d*.23), spread=.28+.72*Math.pow(p,.48);
+ view.push({x:cx+x*scale*perspective*spread,y:cy-h*scale*perspective*spread,d, q, perspective});
+}
+view.sort((a,b)=>b.d-a.d);let opacity=-1;
+for(const v of view){
+ const {q,d,perspective}=v,s=atlas[q.l][q.c], k=(.12+q.b*.12)*perspective*(W<560?.76:1), a=selection===q.l?.98:d<-.25?.67:.44;
+ if(a!==opacity){ctx.globalAlpha=opacity=a}ctx.drawImage(s,v.x-s.width*k/2,v.y-s.height*k/2,s.width*k,s.height*k);
+}
+ctx.globalAlpha=1;el('count').textContent=take.toLocaleString('en');el('total').textContent=Math.min(take,words.length);
+}
+function loop(t){
+ requestAnimationFrame(loop);if(t-last<34)return;const dt=Math.min(t-last,45);last=t;const p=reduced?1:Math.min(1,(t-start)/3700);
+ if(playing&&!drag)yaw+=dt*.00024;
+ if(playing||dirty||p<1||frame<1){draw(t,p);dirty=false;frame=p;}
+ if(selection<0&&!reduced){let i=Math.floor((t-start)/2300)%words.length;if(i!==auto&&i>=0){auto=i;setPhrase(i)}}
+}requestAnimationFrame(loop);
+function rotate(dx,dy){yaw+=dx;tilt=Math.max(.15,Math.min(1.46,tilt+dy));dirty=true}
+canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);canvas.classList.add('drag')});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;rotate((e.clientX-drag.x)*.009,(e.clientY-drag.y)*.006);drag={x:e.clientX,y:e.clientY}});
+function release(){drag=null;dirty=true;canvas.classList.remove('drag')}
+canvas.addEventListener('pointerup',release);canvas.addEventListener('pointercancel',release);canvas.addEventListener('lostpointercapture',release);
+function magnify(delta){zoom=Math.max(.67,Math.min(1.65,zoom+delta));dirty=true}
+canvas.addEventListener('wheel',e=>{e.preventDefault();magnify(e.deltaY<0?.06:-.06)},{passive:false});
+canvas.addEventListener('keydown',e=>{const m={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,.12],ArrowDown:[0,-.12]};if(m[e.key]){e.preventDefault();rotate(...m[e.key])}});
+el('zoomIn').onclick=()=>magnify(.15);el('zoomOut').onclick=()=>magnify(-.15);
+el('pause').onclick=()=>{playing=!playing;el('pause').textContent=playing?'Pause rotation':'Resume rotation';el('pause').setAttribute('aria-pressed',String(!playing));dirty=true};
+if(reduced){el('pause').textContent='Resume rotation';el('pause').setAttribute('aria-pressed','true')}
+el('bloom').onclick=()=>{start=performance.now();dirty=true;auto=-1;frame=0};
+el('language').onchange=e=>{selection=e.target.value===''?-1:Number(e.target.value);setPhrase(Math.max(0,selection));auto=-1;dirty=true};
+</script></body></html>
